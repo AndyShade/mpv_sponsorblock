@@ -351,6 +351,10 @@ local function file_loop(event)
     -- mp.msg.info("File Loop: " .. dump(event))
     if init then
         local pos = mp.get_property("time-pos")
+        -- Sometimes pos can be nil when exiting the video, depending on timing.
+        if pos == nil then
+            return
+        end
         -- mp.msg.info("File Loop: Init")
         -- mp.msg.info("File Loop: " .. pos)
         -- 0.010
